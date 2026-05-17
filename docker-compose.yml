@@ -1,0 +1,11 @@
+services:
+  minilink:
+    build: .
+    container_name: minilink
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    environment:
+      - ADMIN_PASSWORD=MySuperSecretPassword123
+    volumes:
+      - ./data:/app/data
