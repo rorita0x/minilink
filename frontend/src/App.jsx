@@ -2,12 +2,14 @@ import { useState } from 'react';
 import './App.css';
 
 const API_URL = '/api';
+const BASE_URL = window.location.origin + '/';
 
 export default function App() {
   const [user, setUser] = useState(null);
   const [target, setTarget] = useState('');
   const [isProxy, setIsProxy] = useState(false);
   const [result, setResult] = useState(null);
+
 
   const login = async (e) => {
     e.preventDefault();
@@ -82,8 +84,8 @@ export default function App() {
             {result && (
                 <div className="mt-4 p-4 bg-green-50 border border-green-200 rounded text-center">
                   <p className="text-sm text-gray-600 mb-1">Your short URL:</p>
-                  <a href={`http://localhost:8080/${result.code}`} target="_blank" className="font-mono text-blue-600 font-bold text-lg">
-                    http://localhost:8080/{result.code}
+                  <a href={BASE_URL + result.code} target="_blank" className="font-mono text-blue-600 font-bold text-lg">
+                    {BASE_URL + result.code}
                   </a>
                   <p className="text-xs text-gray-400 mt-2">Mode: {result.is_proxy ? 'Media Proxy' : 'Redirect'}</p>
                 </div>
